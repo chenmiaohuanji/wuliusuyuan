@@ -1,0 +1,9 @@
+# 在文件顶部添加条件导入
+import platform
+
+# 根据运行平台选择导入模块
+if platform.system() == 'Linux':
+    import RPi.GPIO as GPIO
+else:
+    # 在Windows环境中导入我们的模拟模块
+    import gpio_mock as GPIO

@@ -1,0 +1,89 @@
+2025-10-11 20:30:37,359 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-11 20:30:37,360 - pi_main - INFO - 开始运行主循环，数据收集间隔: 30秒
+2025-10-11 20:30:37,739 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff839ee000>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 20:30:49,303 - pi_main - INFO - 接收到终止信号，正在关闭系统...
+2025-10-11 20:30:49,304 - pi_main - INFO - 系统已关闭
+2025-10-11 20:32:26,120 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-11 20:32:26,121 - pi_main - INFO - 开始运行主循环，数据收集间隔: 30秒
+2025-10-11 20:32:26,499 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff93903860>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 20:32:33,438 - pi_main - INFO - 接收到终止信号，正在关闭系统...
+2025-10-11 20:32:33,438 - pi_main - INFO - 系统已关闭
+2025-10-11 23:11:56,180 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-11 23:11:56,181 - pi_main - INFO - 开始运行主循环，数据收集间隔: 30秒
+2025-10-11 23:11:56,827 - pi_main - ERROR - 数据上传失败，状态码: 500, 响应: {
+  "error": ""
+}
+
+2025-10-11 23:12:27,200 - pi_main - ERROR - 数据上传失败，状态码: 500, 响应: {
+  "error": ""
+}
+
+2025-10-11 23:12:47,401 - pi_main - INFO - 接收到终止信号，正在关闭系统...
+2025-10-11 23:12:47,402 - pi_main - INFO - 系统已关闭
+2025-10-11 23:26:37,116 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-11 23:26:37,118 - pi_main - INFO - 开始运行主循环，数据收集间隔: 30秒
+2025-10-11 23:26:37,891 - pi_main - ERROR - 数据上传失败，状态码: 500, 响应: {
+  "error": ""
+}
+
+2025-10-11 23:27:08,302 - pi_main - ERROR - 数据上传失败，状态码: 500, 响应: {
+  "error": ""
+}
+
+2025-10-11 23:27:38,708 - pi_main - ERROR - 数据上传失败，状态码: 500, 响应: {
+  "error": ""
+}
+
+2025-10-11 23:28:09,114 - pi_main - ERROR - 数据上传失败，状态码: 500, 响应: {
+  "error": ""
+}
+
+2025-10-11 23:28:27,418 - pi_main - INFO - 接收到终止信号，正在关闭系统...
+2025-10-11 23:28:27,419 - pi_main - INFO - 系统已关闭
+2025-10-11 23:40:35,211 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-11 23:40:35,212 - pi_main - INFO - 开始运行主循环，数据收集间隔: 30秒
+2025-10-11 23:40:35,889 - pi_main - ERROR - 数据上传失败，状态码: 400, 响应: {
+  "error": "\u6570\u636e\u89e3\u5bc6\u5931\u8d25: "
+}
+
+2025-10-11 23:41:06,300 - pi_main - ERROR - 数据上传失败，状态码: 400, 响应: {
+  "error": "\u6570\u636e\u89e3\u5bc6\u5931\u8d25: "
+}
+
+2025-10-11 23:41:36,780 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff8aa09370>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 23:42:07,262 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff8aa09a30>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 23:42:37,707 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff8aa09b80>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 23:43:08,106 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff8aa0a330>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 23:43:38,585 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff8aa0ac00>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 23:44:08,983 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff8aa0b560>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-11 23:44:39,397 - pi_main - ERROR - 数据上传失败，状态码: 400, 响应: {
+  "error": "\u6570\u636e\u89e3\u5bc6\u5931\u8d25: "
+}
+
+2025-10-11 23:44:45,795 - pi_main - INFO - 接收到终止信号，正在关闭系统...
+2025-10-11 23:44:45,796 - pi_main - INFO - 系统已关闭
+2025-10-12 11:10:16,475 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 11:10:16,479 - pi_main - INFO - 开始运行主循环，数据收集间隔: 30秒
+2025-10-12 11:10:17,230 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff84749a30>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:10:47,640 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff83df9a60>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:11:18,039 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff83df89e0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:11:48,438 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff83dfa270>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:12:18,837 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff83dfaab0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:12:20,050 - pi_main - INFO - 接收到终止信号，正在关闭系统...
+2025-10-12 11:12:20,051 - pi_main - INFO - 系统已关闭
+2025-10-12 11:14:03,240 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 11:14:03,241 - pi_main - INFO - 开始运行主循环，数据收集间隔: 30秒
+2025-10-12 11:14:03,909 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff81835340>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:14:34,310 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff81835bb0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:15:04,709 - pi_main - ERROR - 收集或上传数据时出错: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/data/sensors (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffff81834aa0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-10-12 11:15:07,782 - pi_main - INFO - 接收到终止信号，正在关闭系统...
+2025-10-12 11:15:07,783 - pi_main - INFO - 系统已关闭
+2025-10-12 11:46:18,078 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 11:48:28,100 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 11:55:23,500 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 11:56:50,096 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 11:59:06,977 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 12:04:01,068 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 12:11:49,753 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 12:18:06,725 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101
+2025-10-12 13:09:17,158 - pi_main - INFO - 初始化设备 rpi_4b_001，位置: truck_101

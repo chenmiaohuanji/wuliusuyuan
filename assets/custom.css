@@ -1,0 +1,174 @@
+
+/* 自定义全局样式 */
+:root {
+    --primary-color: #165DFF;
+    --secondary-color: #00B42A;
+    --warning-color: #FF7D00;
+    --danger-color: #F53F3F;
+    --dark-color: #1D2129;
+    --light-color: #F2F3F5;
+    --border-radius: 8px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* 自定义容器样式 */
+.dashboard-container {
+    min-height: 100vh;
+    background-color: #FAFAFA;
+}
+
+/* 自定义卡片样式 */
+.custom-card {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    margin-bottom: 24px;
+}
+
+.custom-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+    background-color: white !important;
+    font-weight: 600;
+    color: var(--dark-color);
+    border-bottom: 1px solid #E5E6EB;
+}
+
+/* 自定义按钮样式 */
+.custom-button {
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    font-weight: 500;
+    padding: 8px 16px;
+    border: none;
+}
+
+.custom-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 自定义标签页样式 */
+.nav-tabs {
+    border-bottom: 2px solid #F2F3F5;
+    margin-bottom: 20px;
+}
+
+.nav-tabs .nav-item .nav-link {
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    padding: 10px 20px;
+    font-weight: 500;
+    color: #86909C;
+    transition: var(--transition);
+}
+
+.nav-tabs .nav-item .nav-link.active {
+    color: var(--primary-color);
+    background-color: white;
+    border-color: var(--primary-color) var(--primary-color) transparent;
+    box-shadow: 0 -2px 0 0 var(--primary-color) inset;
+}
+
+/* 自定义表格样式 */
+.custom-table {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+/* 自定义输入框样式 */
+.custom-input {
+    border-radius: var(--border-radius);
+    border: 1px solid #DCDFE6;
+    transition: var(--transition);
+}
+
+.custom-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.2);
+}
+
+/* 自定义加载动画 */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 数据可视化图表样式 */
+.graph-container {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .dashboard-header {
+        padding: 16px !important;
+    }
+
+    .nav-tabs .nav-item .nav-link {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .custom-card {
+        margin-bottom: 16px;
+    }
+}
+
+/* 工具提示样式 */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: var(--dark-color);
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 状态指示器样式 */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.status-delivered { background-color: var(--secondary-color); }
+.status-in_transit { background-color: var(--primary-color); }
+.status-processing { background-color: var(--warning-color); }
+.status-delayed { background-color: var(--danger-color); }
+.status-customs_check { background-color: #86909C; }

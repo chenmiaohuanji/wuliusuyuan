@@ -1,0 +1,10 @@
+flask
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+dash
+dash-bootstrap-components
+cryptography
+flask-cors
