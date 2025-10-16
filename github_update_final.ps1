@@ -1,6 +1,8 @@
 # Enhanced GitHub Update Script
 # This script helps initialize, commit and push your project to GitHub
 # Features: Network testing, branch management, and detailed error handling
+# Note: If you encounter connection issues, please check your internet connection, firewall settings,
+#       and consider using a VPN if needed. GitHub connections are sometimes blocked in certain regions.
 
 # Check if Git is installed
 $gitInstalled = Get-Command git -ErrorAction SilentlyContinue
@@ -53,13 +55,24 @@ Write-Host "Testing connection to GitHub..."
 try {
     $testConnection = Test-NetConnection -ComputerName github.com -Port 443 -InformationLevel Quiet -ErrorAction SilentlyContinue
     if (-not $testConnection) {
-        Write-Host "Warning: Cannot connect to GitHub. Please check your internet connection and firewall settings."
-        Write-Host "You may need to use a VPN or check proxy settings."
+        Write-Host "Warning: Cannot connect to GitHub. Possible reasons:"
+        Write-Host "1. Internet connection issues"
+        Write-Host "2. Firewall or antivirus blocking GitHub"
+        Write-Host "3. Network restrictions in your region"
+        Write-Host "4. Proxy settings need to be configured"
+        Write-Host ""
+        Write-Host "Recommended solutions:"
+        Write-Host "- Check your internet connection"
+        Write-Host "- Temporarily disable firewall/antivirus and try again"
+        Write-Host "- Consider using a VPN service"
+        Write-Host "- Configure Git proxy settings if needed"
+        Write-Host "  (Example: git config --global http.proxy http://proxy:port)"
     } else {
         Write-Host "Connection to GitHub successful."
     }
 } catch {
     Write-Host "Warning: Connection test skipped. Please ensure you have internet access."
+    Write-Host "You can continue, but may encounter issues during push."
 }
 
 # Check current branch and create if needed
@@ -139,19 +152,26 @@ if ($isNewRepo) {
         Write-Host "Success! Project pushed to $currentBranch branch."
     }
 } else {
-    # For existing repos, push to current branch
-    Write-Host "Pushing to $currentBranch branch..."
-    git push origin $currentBranch
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host ""
-        Write-Host "Push failed! Please try these steps manually:"
-        Write-Host "  1. git push origin $currentBranch"
-        Write-Host ""
-        Write-Host "Check for network issues, authentication problems, or repository permissions."
-    } else {
-        Write-Host "Success! Project pushed to $currentBranch branch."
+        # For existing repos, push to current branch
+        Write-Host "Pushing to $currentBranch branch..."
+        git push origin $currentBranch
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host ""
+            Write-Host "Push failed! Please try these steps manually:"
+            Write-Host "1. Open Command Prompt or PowerShell"
+            Write-Host "2. Navigate to your project directory: cd d:\原基础文件\桌面\wuliusuyuan-main\wuliusuyuan-main"
+            Write-Host "3. Try pushing with: git push origin $currentBranch"
+            Write-Host ""
+            Write-Host "If you still encounter connection issues:"
+            Write-Host "- Try using SSH instead of HTTPS (recommended for better reliability)"
+            Write-Host "- Check your firewall and antivirus settings"
+            Write-Host "- Consider using a VPN if you're in a region with GitHub restrictions"
+            Write-Host "- Wait a few minutes and try again, sometimes GitHub has temporary outages"
+        } else {
+            Write-Host "Success! Project pushed to $currentBranch branch."
+            Write-Host "You can now view your repository at: https://github.com/chenmiaohuanji/wuliusuyuan"
+        }
     }
-}
 
 Write-Host ""
 Write-Host "Script completed. Check the output above for success or error messages."
