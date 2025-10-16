@@ -24,6 +24,46 @@ if (-not (Test-Path ".git")) {
     # Add remote
     $repoUrl = Read-Host "Enter GitHub repository URL"
     git remote add origin $repoUrl
+} else {
+    # Show current branch info
+    $currentBranch = git rev-parse --abbrev-ref HEAD
+    Write-Host "Current branch: $currentBranch"
+    
+    # Show remote info
+    $remoteUrl = git config --get remote.origin.url
+    if ($remoteUrl) {
+        Write-Host "Remote repository: $remoteUrl"
+    } else {
+        Write-Host "No remote repository configured."
+        $repoUrl = Read-Host "Enter GitHub repository URL to add"
+        git remote add origin $repoUrl
+    }
+}
+
+# Test network connection to GitHub
+Write-Host "Testing connection to GitHub..."
+try {
+    $testConnection = Test-NetConnection -ComputerName github.com -Port 443 -InformationLevel Quiet -ErrorAction SilentlyContinue
+    if (-not $testConnection) {
+        Write-Host "Warning: Cannot connect to GitHub. Please check your internet connection and firewall settings."
+    } else {
+        Write-Host "Connection to GitHub successful."
+    }
+} catch {
+    Write-Host "Warning: Connection test skipped. Please ensure you have internet access."
+}
+
+# Check current branch and create if needed
+$currentBranch = git rev-parse --abbrev-ref HEAD
+if ($currentBranch -eq "HEAD") {
+    Write-Host "Current branch is detached, creating main branch..."
+    git checkout -b main
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Failed to create main branch, trying master..."
+        git checkout -b master
+    }
+    $currentBranch = git rev-parse --abbrev-ref HEAD
+    Write-Host "Switched to branch: $currentBranch"
 }
 
 # Add all files
