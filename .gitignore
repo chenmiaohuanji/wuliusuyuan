@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+backend_venv/
+env/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+pi_logistics.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Test files
+pytest_cache/
+
+# Build
+build/
+dist/
+*.egg-info/
+MANIFEST
+
+# Local env files
+.env
+.env.local
+.env.*.local
