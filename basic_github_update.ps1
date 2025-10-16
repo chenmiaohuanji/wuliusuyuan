@@ -43,15 +43,14 @@ Write-Host ""
 Write-Host "Pushing to GitHub..."
 
 # Try both branches and show helpful error messages
-try {
-    git push -u origin main
-} catch {
-    Write-Host "Trying master branch..."
-    try {
-        git push -u origin master
-    } catch {
+Write-Host "Pushing to main branch..."
+git push -u origin main
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Main branch push failed, trying master branch..."
+    git push -u origin master
+    if ($LASTEXITCODE -ne 0) {
         Write-Host ""
-        Write-Host "Push failed! This is often due to authentication issues."
+        Write-Host "Push failed! This is often due to authentication issues or branch name mismatch."
         Write-Host "Please try these steps manually in the command prompt:"
         Write-Host "  1. git push -u origin main"
         Write-Host "  OR"
