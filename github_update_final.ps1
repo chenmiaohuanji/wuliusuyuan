@@ -1,4 +1,6 @@
-# Final GitHub Update Script
+# Enhanced GitHub Update Script
+# This script helps initialize, commit and push your project to GitHub
+# Features: Network testing, branch management, and detailed error handling
 
 # Check if Git is installed
 $gitInstalled = Get-Command git -ErrorAction SilentlyContinue
@@ -6,6 +8,8 @@ if (-not $gitInstalled) {
     Write-Host "Error: Git not found. Please install Git first."
     exit 1
 }
+
+Write-Host "===== GitHub Project Update Helper ====="
 
 # Get current directory
 $currentDir = Get-Location
@@ -29,25 +33,55 @@ if (-not (Test-Path (Join-Path $currentDir ".git"))) {
     $repoUrl = Read-Host "Enter GitHub repository URL"
     git remote add origin $repoUrl
 } else {
-    # Check if remote exists
-    $remoteExists = git remote | Select-String -Pattern "origin"
-    if (-not $remoteExists) {
-        $repoUrl = Read-Host "Enter GitHub repository URL"
+    # Show current branch info
+    $currentBranch = git rev-parse --abbrev-ref HEAD
+    Write-Host "Current branch: $currentBranch"
+    
+    # Show remote info
+    $remoteUrl = git config --get remote.origin.url
+    if ($remoteUrl) {
+        Write-Host "Remote repository: $remoteUrl"
+    } else {
+        Write-Host "No remote repository configured."
+        $repoUrl = Read-Host "Enter GitHub repository URL to add"
         git remote add origin $repoUrl
     }
+}
+
+# Test network connection to GitHub
+Write-Host "Testing connection to GitHub..."
+try {
+    $testConnection = Test-NetConnection -ComputerName github.com -Port 443 -InformationLevel Quiet -ErrorAction SilentlyContinue
+    if (-not $testConnection) {
+        Write-Host "Warning: Cannot connect to GitHub. Please check your internet connection and firewall settings."
+        Write-Host "You may need to use a VPN or check proxy settings."
+    } else {
+        Write-Host "Connection to GitHub successful."
+    }
+} catch {
+    Write-Host "Warning: Connection test skipped. Please ensure you have internet access."
+}
+
+# Check current branch and create if needed
+$currentBranch = git rev-parse --abbrev-ref HEAD
+if ($currentBranch -eq "HEAD") {
+    Write-Host "Current branch is detached, creating main branch..."
+    git checkout -b main
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Failed to create main branch, trying master..."
+        git checkout -b master
+    }
+    $currentBranch = git rev-parse --abbrev-ref HEAD
+    Write-Host "Switched to branch: $currentBranch"
 }
 
 # For new repos, skip pull, for existing repos try to pull
 if (-not $isNewRepo) {
     Write-Host "Pulling latest code..."
-    git pull origin main --rebase 2>$null
+    git pull origin $currentBranch --rebase
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Trying to pull master branch..."
-        git pull origin master --rebase 2>$null
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "Warning: Pull failed, but continuing with push"
-            # Don't exit, just continue
-        }
+        Write-Host "Warning: Pull failed, but continuing with push"
+        # Don't exit, just continue
     }
 }
 
@@ -60,36 +94,64 @@ $commitMessage = Read-Host "Enter commit message (default: 'Initial commit')"
 if (-not $commitMessage) { $commitMessage = "Initial commit" }
 
 # Commit changes
-git commit -m "$commitMessage" 2>$null
+git commit -m "$commitMessage"
 if ($LASTEXITCODE -ne 0) {
     Write-Host "No changes to commit, skipping commit step"
 }
 
-# Push changes
-Write-Host "Pushing changes..."
+# Push instructions
+Write-Host ""
+Write-Host "IMPORTANT: When pushing, you may need to enter your GitHub credentials."
+Write-Host "If you use two-factor authentication, you may need to use a personal access token."
+Write-Host ""
+Write-Host "Pushing to GitHub..."
 
 # For new repos, need to set upstream branch
 if ($isNewRepo) {
-    git push -u origin main 2>$null
+    Write-Host "Pushing to $currentBranch branch..."
+    git push -u origin $currentBranch
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Trying to push to master branch..."
-        git push -u origin master 2>$null
+        # Try alternative branch name
+        $altBranch = if ($currentBranch -eq "main") { "master" } else { "main" }
+        Write-Host "Failed to push to $currentBranch, trying $altBranch branch..."
+        git push -u origin $altBranch
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "Push failed! Please check your GitHub repository permissions."
-            exit 1
+            Write-Host ""
+            Write-Host "Push failed! This could be due to:"
+            Write-Host "1. Network connection issues"
+            Write-Host "2. Authentication problems"
+            Write-Host "3. Repository permission issues"
+            Write-Host ""
+            Write-Host "Please try these steps manually in the command prompt:"
+            Write-Host "  1. git push -u origin $currentBranch"
+            Write-Host "  OR"
+            Write-Host "  1. git push -u origin $altBranch"
+            Write-Host ""
+            Write-Host "When prompted, enter your GitHub username and:"
+            Write-Host "  - For normal accounts: your GitHub password"
+            Write-Host "  - For 2FA accounts: a personal access token (create at github.com/settings/tokens)"
+            Write-Host ""
+            Write-Host "Check your internet connection and firewall settings if the issue persists."
+        } else {
+            Write-Host "Success! Project pushed to $altBranch branch."
         }
+    } else {
+        Write-Host "Success! Project pushed to $currentBranch branch."
     }
 } else {
-    # For existing repos, try both branches
-    git push origin main 2>$null
+    # For existing repos, push to current branch
+    Write-Host "Pushing to $currentBranch branch..."
+    git push origin $currentBranch
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Trying to push to master branch..."
-        git push origin master 2>$null
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "Push failed! Please check your GitHub repository permissions."
-            exit 1
-        }
+        Write-Host ""
+        Write-Host "Push failed! Please try these steps manually:"
+        Write-Host "  1. git push origin $currentBranch"
+        Write-Host ""
+        Write-Host "Check for network issues, authentication problems, or repository permissions."
+    } else {
+        Write-Host "Success! Project pushed to $currentBranch branch."
     }
 }
 
-Write-Host "Success! Project has been updated and pushed to GitHub."
+Write-Host ""
+Write-Host "Script completed. Check the output above for success or error messages."
